@@ -8,6 +8,8 @@ let squareCount = 0;
 const container = document.getElementById('container');
 
 function generateGrid(gridSize) {
+    container.replaceChildren();
+
     for (let i = 0; i < gridSize; i++) {
         for (let j = 0; j < gridSize; j++) {
             const square = document.createElement('div');
@@ -18,7 +20,7 @@ function generateGrid(gridSize) {
         }
     }
 }
-
+// Generate default grid size on page load
 generateGrid(DEFAULT_GRID_SIZE);
 
 console.log(squareCount);
