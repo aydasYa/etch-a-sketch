@@ -6,9 +6,13 @@ const DEFAULT_GRID_SIZE = 16;
 let squareCount = 0;
 
 const container = document.getElementById('container');
+const userInput = document.getElementById("input");
+const generateBtn = document.getElementById("generate");
+
+generateBtn.onclick = () => generateGrid(parseInt(userInput.value));
 
 function generateGrid(gridSize) {
-    container.replaceChildren();
+    container.replaceChildren()
 
     for (let i = 0; i < gridSize; i++) {
         for (let j = 0; j < gridSize; j++) {
