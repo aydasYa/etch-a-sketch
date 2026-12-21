@@ -3,14 +3,22 @@
 // 3. For each square: create a div, give it a class name
 // and put it into the container DONE
 const DEFAULT_GRID_SIZE = 16;
+const MIN_GRID_SIZE = 16;
+const MAX_GRID_SIZE = 100;
 
 const container = document.getElementById('container');
 const userInput = document.getElementById("input");
 const generateBtn = document.getElementById("generate");
 
 generateBtn.addEventListener("click", () => {
-    const gridSize = parseInt(userInput.value);
-    generateGrid(gridSize);
+    const gridSize = Number(userInput.value);
+    if (Number.isInteger(gridSize) 
+        && (gridSize >= MIN_GRID_SIZE 
+        && gridSize <= MAX_GRID_SIZE)) {
+            generateGrid(gridSize);
+        } else {
+            alert(`Input has to be a whole number between ${MIN_GRID_SIZE} and ${MAX_GRID_SIZE}.`);
+        }
 });
 
 function generateGrid(gridSize) {
