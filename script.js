@@ -3,13 +3,15 @@
 // 3. For each square: create a div, give it a class name
 // and put it into the container DONE
 const DEFAULT_GRID_SIZE = 16;
-let squareCount = 0;
 
 const container = document.getElementById('container');
 const userInput = document.getElementById("input");
 const generateBtn = document.getElementById("generate");
 
-generateBtn.onclick = () => generateGrid(parseInt(userInput.value));
+generateBtn.addEventListener("click", () => {
+    const gridSize = parseInt(userInput.value);
+    generateGrid(gridSize);
+});
 
 function generateGrid(gridSize) {
     container.replaceChildren()
@@ -19,12 +21,9 @@ function generateGrid(gridSize) {
             const square = document.createElement('div');
             square.classList.add('square');
             container.appendChild(square);
-
-            squareCount++;
         }
     }
 }
 // Generate default grid size on page load
 generateGrid(DEFAULT_GRID_SIZE);
 
-console.log(squareCount);
