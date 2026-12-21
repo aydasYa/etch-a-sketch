@@ -16,14 +16,18 @@ generateBtn.addEventListener("click", () => {
 function generateGrid(gridSize) {
     container.replaceChildren()
 
+    const size = 960 / gridSize;
+    document.documentElement.style.setProperty("--square-size", `${size}px`);
     for (let i = 0; i < gridSize; i++) {
         for (let j = 0; j < gridSize; j++) {
             const square = document.createElement('div');
             square.classList.add('square');
+
             container.appendChild(square);
         }
     }
 }
+
 // Generate default grid size on page load
 generateGrid(DEFAULT_GRID_SIZE);
 
