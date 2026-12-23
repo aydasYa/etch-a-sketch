@@ -9,10 +9,11 @@ const MAX_GRID_SIZE = 100;
 const container = document.getElementById('container');
 const userInput = document.getElementById("input");
 const generateBtn = document.getElementById("generate");
+const colorPicker = document.getElementById("colorPicker");
 
 container.addEventListener("mouseover", (e) => {
     if (e.target.classList.contains("square")) {
-        e.target.style.backgroundColor = "red";
+        e.target.style.backgroundColor = colorPicker.value;
     }
 });
 
