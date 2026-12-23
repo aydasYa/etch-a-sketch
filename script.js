@@ -10,6 +10,12 @@ const container = document.getElementById('container');
 const userInput = document.getElementById("input");
 const generateBtn = document.getElementById("generate");
 
+container.addEventListener("mouseover", (e) => {
+    if (e.target.classList.contains("square")) {
+        e.target.style.backgroundColor = "red";
+    }
+});
+
 generateBtn.addEventListener("click", () => {
     const gridSize = Number(userInput.value);
     if (Number.isInteger(gridSize) 
