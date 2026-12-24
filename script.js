@@ -5,14 +5,30 @@
 const DEFAULT_GRID_SIZE = 16;
 const MIN_GRID_SIZE = 16;
 const MAX_GRID_SIZE = 100;
+const RBG_MIN = 0;
+const RBG_MAX = 255;
+
 
 const container = document.getElementById('container');
-const userInput = document.getElementById("input");
+const userInput = document.getElementById("grid-size");
 const generateBtn = document.getElementById("generate");
+const colorPicker = document.getElementById("color-picker");
+const selectMode = document.getElementById("select-mode");
+
+function getRandomInt() {
+    return Math.floor(Math.random() * 256);;
+}
 
 container.addEventListener("mouseover", (e) => {
     if (e.target.classList.contains("square")) {
-        e.target.style.backgroundColor = "red";
+       if (selectMode.value === "fixed-color") {
+            e.target.style.backgroundColor = colorPicker.value;
+       } else if (selectMode.value === "rgb") {
+            const red = getRandomInt();
+            const green = getRandomInt();
+            const blue = getRandomInt();
+            e.target.style.backgroundColor = `rgb(${red}, ${green}, ${blue})`;
+       }
     }
 });
 
