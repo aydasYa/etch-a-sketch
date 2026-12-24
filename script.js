@@ -21,13 +21,20 @@ function getRandomInt() {
 
 container.addEventListener("mouseover", (e) => {
     if (e.target.classList.contains("square")) {
-       if (selectMode.value === "fixed-color") {
+        if (selectMode.value === "fixed-color") {
             e.target.style.backgroundColor = colorPicker.value;
-       } else if (selectMode.value === "rgb") {
+        } else if (selectMode.value === "rgb") {
             const red = getRandomInt();
             const green = getRandomInt();
             const blue = getRandomInt();
             e.target.style.backgroundColor = `rgb(${red}, ${green}, ${blue})`;
+        } else if (selectMode.value === "darken") {
+            // alert("This mode is still work in progress.");
+            const initialDarkenLevel = Number(e.target.dataset.darkenLevel || 0);
+            const newDarkenLevel = initialDarkenLevel + 10;
+            e.target.dataset.darkenLevel = newDarkenLevel;
+            e.target.style.backgroundColor = `rgb(${0}, ${0}, ${0}, ${Number(e.target.dataset.darkenLevel) / 100})`;
+            console.log(e.target.dataset.darkenLevel);
        }
     }
 });
