@@ -6,16 +6,22 @@
     <title>Etch A Sketch</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <label for="input">Enter grid size:</label>
-    <input id="input" type="number" min="16" max="100">
-    <button id="generate">generate</button>
+    <body>
+        <label for="grid-size">Enter grid size:</label>
+        <input id="grid-size" type="number" min="16" max="100">
+        <button id="generate">generate</button>
 
-    <label for="colorPicker">Pick a color</label>
-    <input type="color" id="colorPicker">
+        <label for="color-picker">Pick a color</label>
+        <input type="color" id="color-picker">
 
-    <div id="container"></div>
+        <label for="select-mode">Choose a coloring mode</label>
+        <select name="select-mode" id="select-mode">
+            <option value="fixed-color">Fixed color</option>
+            <option value="rgb">RGB color</option>
+        </select>
 
-    <script src="./script.js"></script>
-</body>
+        <div id="container"></div>
+
+        <script src="./script.js"></script>
+    </body>
 </html>

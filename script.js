@@ -7,13 +7,16 @@ const MIN_GRID_SIZE = 16;
 const MAX_GRID_SIZE = 100;
 
 const container = document.getElementById('container');
-const userInput = document.getElementById("input");
+const userInput = document.getElementById("grid-size");
 const generateBtn = document.getElementById("generate");
-const colorPicker = document.getElementById("colorPicker");
+const colorPicker = document.getElementById("color-picker");
+const selectMode = document.getElementById("select-mode");
 
 container.addEventListener("mouseover", (e) => {
     if (e.target.classList.contains("square")) {
-        e.target.style.backgroundColor = colorPicker.value;
+       if (selectMode.value === "fixed-color") {
+            e.target.style.backgroundColor = colorPicker.value;
+       } 
     }
 });
 
